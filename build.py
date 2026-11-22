@@ -6,7 +6,7 @@ from pathlib import Path
 from content import CASES, ROLES
 
 ROOT = Path(__file__).resolve().parent
-BASE = "https://mahmoodsufyan.github.io/oracle-apex-portfolio/"
+BASE = "https://mahmoodsufyan.github.io/"
 GITHUB = "https://github.com/mahmoodsufyan"
 LINKEDIN = "https://www.linkedin.com/in/mahmood-sufyan/"
 EMAIL = "mahmood.sufyan.dev@gmail.com"
@@ -218,8 +218,8 @@ def render(page, locale, title, description, body):
     name = ("Mahmood Sufyan", "محمود سفيان")[locale]
     alternate = ("العربية", "English")[locale]
     page_title = f"{title} | {name}" if page != "home" else (
-        "Mahmood Sufyan | Senior Oracle APEX & PL/SQL Developer",
-        "محمود سفيان | مطوّر أول Oracle APEX وPL/SQL",
+        "Mahmood Sufyan | Developer Portfolio",
+        "محمود سفيان | ملف الأعمال البرمجية",
     )[locale]
     return f'''<!doctype html>
 <html lang="{lang}" dir="{direction}">

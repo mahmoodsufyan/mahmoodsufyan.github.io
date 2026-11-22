@@ -1,4 +1,4 @@
-# Mahmood Sufyan | Oracle APEX Portfolio
+# Mahmood Sufyan | Developer Portfolio
 
 A bilingual, multi-page portfolio for Mahmood Sufyan covering Oracle APEX, PL/SQL, AI application engineering, and Python backend development. It includes six case studies, a career timeline, a contact page, and English/Arabic CV downloads. Golden Cloud includes a 60-second project walkthrough.
 
@@ -11,3 +11,5 @@ OrderMind and Z-STUDIO OS are personal projects conceived and developed from scr
 3. Run `python -m http.server 8000` and open `http://localhost:8000/`.
 
 GitHub Pages serves the checked-in HTML from the repository root.
+
+Live website: https://mahmoodsufyan.github.io/
