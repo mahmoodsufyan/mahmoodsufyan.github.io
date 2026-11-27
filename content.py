@@ -42,16 +42,16 @@ CASES = {
         "repo": "loan-management-system",
         "tags": ("Python", "FastAPI", "REST", "Microfinance"),
         "copy": (
-            ("Public demo", "Loan Management System",
-             "A microfinance demo for loan amortization, repayment schedules, and credit workflows.",
+            ("Public demo", "Financing Management Demo with FastAPI",
+             "A Python demo using synthetic data to illustrate financing calculations and repayment schedules.",
              (
                  ("Loan workflow", "The demo illustrates credit workflows and how loan terms drive amortization and repayment schedules."),
                  ("Oracle experience", "The accompanying case study describes the Oracle microfinance experience that informed the public implementation."),
              )),
-            ("نموذج برمجي عام", "Loan Management System",
-             "نموذج للتمويل الأصغر يغطّي احتساب أقساط القروض وجداول السداد وسير العمل الائتماني.",
+            ("نموذج برمجي عام", "نموذج إدارة التمويلات باستخدام FastAPI",
+             "نموذج بايثون يستخدم بيانات توضيحية لاحتساب أقساط التمويل وإعداد جداول السداد.",
              (
-                 ("سير عمل القروض", "يوضّح النموذج مسار العمل الائتماني وكيف تُستخدم شروط القرض في احتساب الأقساط وإعداد جداول السداد."),
+                 ("جدولة التمويل", "يوضّح النموذج مسار العمل الائتماني وكيف تُستخدم شروط التمويل في احتساب الأقساط وإعداد جداول السداد."),
                  ("الخبرة على Oracle", "تشرح دراسة الحالة المرفقة خبرة تطوير أنظمة التمويل الأصغر على Oracle التي استند إليها النموذج المنشور."),
              )),
         ),
@@ -65,10 +65,10 @@ ROLES = (
          "Analyzed requirements, designed Oracle database schemas, and built PL/SQL packages, Oracle APEX modules, reports, and REST integrations for the Golden Cloud recruitment platform."),
         ("National Microfinance Foundation · Sanaa",
          "Senior Oracle APEX &amp; PL/SQL Developer", "Apr 2020 – Aug 2022",
-         "Developed applications for loans, accounting, and fund transfers, and built ORDS APIs for mobile integration."),
+         "Developed financing assessments, repayment workflows, Nano payment reconciliation, and an APEX application for journal review, posting, and financial closing."),
         ("Abu Nabil Alqaramani for Trading &amp; Investment Co. · Sanaa",
          "Oracle APEX &amp; PL/SQL Developer", "Jan 2018 – Mar 2020",
-         "Built Oracle APEX applications, PL/SQL business logic, and operational reports."),
+         "Developed Hayat for money transfers and financial account opening and management. Built the APIs connecting the mobile app to Hayat."),
         ("ADWAR Youth Development", "Database Management Assistant", "Jan 2017 – Dec 2017",
          "Supported database management and reporting."),
         ("ADWAR Youth Development", "Data Entry Officer", "Jan 2016 – Dec 2016",
@@ -80,10 +80,10 @@ ROLES = (
          "حلّلت المتطلبات وصمّمت قاعدة بيانات Oracle وطوّرت حزم PL/SQL ووحدات Oracle APEX والتقارير وتكاملات REST لمنصة Golden Cloud للاستقدام."),
         ("المؤسسة الوطنية للتمويل الأصغر · صنعاء",
          "مطوّر أول Oracle APEX وPL/SQL", "أبريل 2020 – أغسطس 2022",
-         "طوّرت تطبيقات القروض والمحاسبة والتحويلات المالية، وواجهات ORDS للتكامل مع تطبيقات الهاتف."),
+         "طوّرت نظام التمويلات ودراسة الجدوى ومتابعة الأقساط، ومطابقة مدفوعات Nano، وتطبيق القيود والترحيلات والإقفالات المحاسبية."),
         ("شركة أبو نبيل القرماني للتجارة والاستثمار · صنعاء",
          "مطوّر Oracle APEX وPL/SQL", "يناير 2018 – مارس 2020",
-         "طوّرت تطبيقات Oracle APEX وقواعد العمل في PL/SQL والتقارير التشغيلية."),
+         "طوّرت نظام حياة للحوالات وفتح الحسابات المالية وإدارتها، وبنيت واجهات API لربط تطبيق الجوال بالنظام."),
         ("أدوار لتنمية الشباب", "مساعد إدارة قواعد البيانات", "يناير 2017 – ديسمبر 2017",
          "ساندت إدارة قواعد البيانات وإعداد التقارير."),
         ("أدوار لتنمية الشباب", "مسؤول إدخال البيانات", "يناير 2016 – ديسمبر 2016",
@@ -94,6 +94,42 @@ ROLES = (
 
 # Public descriptions only; private source repositories are not linked or exported.
 _NEW_CASES = {
+    "national-microfinance": {
+        "category": "enterprise",
+        "tags": ("Oracle APEX", "PL/SQL", "ORDS", "JasperReports"),
+        "period": ("Senior Oracle APEX & PL/SQL Developer · Apr 2020 – Aug 2022", "مطوّر أول لتطبيقات Oracle APEX وPL/SQL · أبريل 2020 – أغسطس 2022"),
+        "flow": (("Financing request", "Feasibility assessment", "Approval", "Repayment tracking"), ("طلب التمويل", "دراسة الجدوى", "الموافقة", "متابعة السداد")),
+        "copy": (
+            ("National Microfinance Foundation", "Financing, payments and accounting",
+             "In Sanaa, I developed Oracle applications for assessing financing requests, reconciling Nano payments, and posting and closing accounting entries.", (
+                 ("Financing Management System", "I developed screens for financial and agricultural feasibility assessments and financing approvals. PL/SQL calculations supported installment schedules and repayment tracking, with financial reports in JasperReports."),
+                 ("Nano payments", "I developed ORDS APIs for bill payments, mobile top-ups, and financing services. The reconciliation workflow matches a payment to its accounting entry and flags transactions missing a voucher for review."),
+                 ("Journal posting and closing", "I developed the APEX application for entering, reviewing, and posting journals, recording receipt and payment vouchers, and closing profit and loss accounts. It also includes the chart of accounts and cost centers."),
+             )),
+            ("المؤسسة الوطنية للتمويل الأصغر", "التمويلات والمدفوعات والمحاسبة",
+             "في صنعاء، طوّرت تطبيقات Oracle لدراسة طلبات التمويل، ومطابقة مدفوعات Nano، وترحيل القيود المحاسبية وإقفالها.", (
+                 ("نظام التمويلات", "طوّرت شاشات دراسة الجدوى المالية والزراعية والموافقة على التمويل. ونفّذت قواعد احتساب الأقساط في PL/SQL ومتابعة السداد، وأعددت التقارير المالية باستخدام JasperReports."),
+                 ("مدفوعات Nano", "طوّرت واجهات ORDS لسداد الفواتير وشحن الرصيد وخدمات التمويل. وفي مسار المطابقة، يربط النظام عملية الدفع بالقيد المحاسبي ويحدّد المعاملات التي تفتقد سندًا لمراجعتها."),
+                 ("تطبيق القيود والترحيلات والإقفالات", "طوّرت تطبيق APEX لإدخال القيود ومراجعتها وترحيلها، وإصدار سندات القبض والصرف، وإقفال الأرباح والخسائر. ويشمل التطبيق أيضًا الدليل المحاسبي ومراكز التكلفة."),
+             )),
+        ),
+    },
+    "apex-ai-lab": {
+        "category": "personal",
+        "tags": ("Oracle APEX", "APEXlang", "SQLcl", "Shell"),
+        "period": ("Technical lab · Oracle developer tooling", "مختبر تقني · أدوات تطوير Oracle"),
+        "flow": (("Export", "Edit APEXlang", "Validate", "Import"), ("تصدير التطبيق", "تحرير APEXlang", "التحقق", "الاستيراد")),
+        "copy": (
+            ("Technical lab", "APEX AI Lab", "I use this lab to explore AI-assisted development of Oracle APEX applications.", (
+                ("What I built", "The lab includes a report, a form, and a search page in APEXlang. SQLcl scripts export and import the application, with a validation step before import."),
+                ("Repeatability", "Shell tests cover environment loading, application selection, and the export, validation, and import runners."),
+            )),
+            ("مختبر تقني", "APEX AI Lab", "أستكشف في هذا المختبر تطوير تطبيقات Oracle APEX بمساعدة أدوات الذكاء الاصطناعي.", (
+                ("التطبيق التجريبي", "يضم التطبيق تقريرًا ونموذج إدخال وصفحة بحث مكتوبة بصيغة APEXlang. تستخدم أدوات التصدير والاستيراد SQLcl، وتتحقق خطوة مستقلة من ملفات التطبيق قبل استيرادها."),
+                ("اختبار أدوات التطوير", "تغطي اختبارات Shell تحميل إعدادات البيئة واختيار التطبيق وتشغيل أدوات التصدير والتحقق والاستيراد."),
+            )),
+        ),
+    },
     "ordermind": {
         "category": "personal",
         "tags": ("Laravel", "PHP", "AI integrations", "JSON Schema", "Evaluation"),
@@ -130,19 +166,21 @@ _NEW_CASES = {
     },
     "shabic": {
         "category": "enterprise",
-        "tags": ("Business applications", "Integrations", "AI-assisted development"),
+        "tags": ("Laravel", "PHP", "Order management", "Payment tracking"),
         "copy": (
-            ("Company project", "Shabic", "End-to-end development of a company business application, using AI-assisted development tools.", (
+            ("Company project", "Shabic", "A company application for catalog browsing, order reservations, and payment tracking.", (
                 ("My contribution", "I developed Shabic end to end for a company, using AI-assisted development tools throughout the work."),
-                ("Project ownership", "Shabic is company work. This portfolio presents my development role; the source code and company data remain private."),
-                ("Engineering approach", "AI-assisted development describes the tools used to build the application. It does not imply that the application itself includes AI features."),
+                ("Order reservations", "I built the order and reservation workflows, including time-limited reservations and order status tracking."),
+                ("Payment tracking", "The backend records individual payment attempts and tracks their status for each order."),
             )),
-            ("مشروع شركة", "Shabic", "تطوير تطبيق أعمال لشركة من البداية إلى النهاية بمساعدة أدوات الذكاء الاصطناعي.", (
+            ("مشروع شركة", "Shabic", "تطبيق لشركة يجمع تصفّح الكتالوج وحجز الطلبات ومتابعة محاولات الدفع.", (
                 ("دوري في المشروع", "تولّيت تطوير Shabic كاملًا لصالح شركة، مستخدمًا أدوات الذكاء الاصطناعي لمساعدتي في أعمال التطوير."),
-                ("ملكية المشروع", "Shabic مشروع شركة. يوضح هذا العرض دوري التطويري، مع إبقاء الشيفرة وبيانات الشركة خاصة."),
-                ("أسلوب التنفيذ", "المقصود بالتطوير بمساعدة الذكاء الاصطناعي هو الأدوات المستخدمة في البناء؛ ولا يعني ذلك وجود خصائص ذكاء اصطناعي داخل المنتج نفسه."),
+                ("حجز الطلبات", "طوّرت مسار الطلب والحجز، بما فيه الحجوزات محددة الصلاحية وتتبع حالة الطلب."),
+                ("متابعة الدفع", "يسجّل النظام محاولات الدفع كلًا على حدة ويتابع حالة كل محاولة على الطلب."),
             )),
         ),
     },
 }
-CASES = {"golden-cloud": CASES["golden-cloud"], **_NEW_CASES, **{k: v for k, v in CASES.items() if k != "golden-cloud"}}
+CASES.update(_NEW_CASES)
+CASE_ORDER = ("golden-cloud", "national-microfinance", "shabic", "apex-ai-lab", "ordermind", "z-studio", "financial-ledger", "loan-management")
+CASES = {slug: CASES[slug] for slug in CASE_ORDER}

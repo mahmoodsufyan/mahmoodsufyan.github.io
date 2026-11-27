@@ -143,10 +143,14 @@ def case_page(slug, locale):
             link("https://www.linkedin.com/feed/update/urn:li:activity:7526848608382492672/", ("Demo on LinkedIn", "العرض على LinkedIn")[locale], "button")
             + link("https://www.youtube.com/@GoldenCloud_1", ("Project YouTube channel", "قناة المشروع على YouTube")[locale], "button")
         )
-    elif slug in ("ordermind", "z-studio", "shabic"):
-        period = (("Company project · End-to-end developer", "مشروع شركة · المطوّر من البداية إلى النهاية") if slug == "shabic" else ("Personal project · Creator & Developer", "مشروع شخصي · صاحب الفكرة والمطوّر"))[locale]
+    elif "repo" not in case:
+        period = case.get("period", ("Company project · End-to-end developer", "مشروع شركة · المطوّر من البداية إلى النهاية") if slug == "shabic" else ("Personal project · Creator & Developer", "مشروع شخصي · صاحب الفكرة والمطوّر"))[locale]
         steps = case.get("flow", ((), ()))[locale]
         figure = ('<ol class="workflow" aria-label="' + ("Implementation flow", "تدفق التنفيذ")[locale] + '">' + "".join(f"<li>{escape(step)}</li>" for step in steps) + "</ol>") if steps else ""
+        if slug == "national-microfinance":
+            figure = f'<h2>{("Financing workflow", "مسار التمويل")[locale]}</h2>' + figure
+            payment_steps = (("Payment received", "Match to accounting entry", "Review missing vouchers"), ("تسجيل عملية الدفع", "المطابقة مع القيد المحاسبي", "مراجعة العمليات التي تفتقد سندًا"))[locale]
+            figure += f'<h2>{("Nano reconciliation", "مسار مطابقة مدفوعات Nano")[locale]}</h2><ol class="workflow">' + "".join(f"<li>{escape(step)}</li>" for step in payment_steps) + "</ol>"
         actions = link(path("contact", locale), ("Discuss my work", "تواصل لمناقشة خبرتي")[locale], "button primary")
     else:
         period = ("Public Python / FastAPI demo", "نموذج برمجي عام بـPython وFastAPI")[locale]
