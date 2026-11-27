@@ -1,5 +1,6 @@
 document.querySelectorAll(".project-browser").forEach((browser) => {
   const filters = browser.querySelector(".filters");
+  if (!filters) return;
   filters.hidden = false;
   filters.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-filter]");

@@ -32,9 +32,10 @@ def intro(label, title, summary):
     return f'<header class="page-intro"><p class="eyebrow">{label}</p><h1>{title}</h1><p class="lede">{summary}</p></header>'
 
 
-def project_rows(locale):
+def project_rows(locale, selected=None):
     rows = []
-    for slug, case in CASES.items():
+    for slug in selected or CASES:
+        case = CASES[slug]
         category, title, summary, _ = case["copy"][locale]
         rows.append(f'''
         <li data-category="{case.get('category', 'enterprise' if slug == 'golden-cloud' else 'demo')}"><a href="{path(slug, locale)}">
@@ -42,6 +43,8 @@ def project_rows(locale):
           <span class="project-name"><strong>{title}</strong><span>{summary}</span></span>
 
         </a></li>''')
+    if selected:
+        return f'<div class="project-browser"><ul class="project-index">{"".join(rows)}</ul></div>'
     filters = (("All projects", "Company work", "Personal / AI", "Public demos"), ("كل المشاريع", "مشاريع الشركات", "شخصية وذكاء اصطناعي", "نماذج برمجية"))[locale]
     buttons = "".join(
         f'<button type="button" data-filter="{value}" aria-pressed="{str(value == "all").lower()}">{label}</button>'
@@ -72,11 +75,11 @@ def explorer(locale):
 def home(locale):
     name = ("Mahmood Sufyan", "محمود سفيان")[locale]
     description = (
-        "I build business applications with Oracle APEX and PL/SQL, and develop AI applications and Python backends. My work connects data modeling, business rules, APIs, and model integrations.",
-        "أطوّر تطبيقات الأعمال باستخدام Oracle APEX وPL/SQL، وأبني تطبيقات الذكاء الاصطناعي والأنظمة الخلفية ببايثون، من تصميم البيانات وقواعد العمل إلى واجهات API وتكاملات النماذج.",
+        "I designed the Oracle schema for Golden Cloud and built financial applications for financing assessments, payment reconciliation and money transfers.",
+        "صمّمت قاعدة بيانات منصة Golden Cloud وطوّرت تطبيقات مالية لدراسة التمويلات ومطابقة المدفوعات وإدارة الحوالات.",
     )[locale]
     title = (
-        'Senior Oracle APEX<br><em>&amp; PL/SQL Developer</em>',
+        'Senior <span class="keep">Oracle APEX</span><br><em>&amp; PL/SQL Developer</em>',
         'مطوّر أول<br><em dir="ltr">Oracle APEX &amp; PL/SQL</em>',
     )[locale]
     return name, description, f'''
@@ -84,11 +87,11 @@ def home(locale):
         <div class="hero-copy">
           <p class="eyebrow">{name} <span> / </span> {("Sanaa, Yemen", "صنعاء، اليمن")[locale]}</p>
           <h1>{title}</h1>
-          <p class="hero-specialism">AI Application Engineer · Python Backend Development</p>
           <p class="lede">{description}</p>
+          <p class="hero-specialism">{("I also build AI applications and Python backends.", "أطوّر أيضًا تطبيقات ذكاء اصطناعي وخدمات خلفية ببايثون.")[locale]}</p>
           <div class="actions">
             {link(path("work", locale), ("Explore projects", "تصفّح المشاريع")[locale], "button primary")}
-            {link(path("experience", locale), ("View experience", "الخبرة المهنية")[locale], "button")}
+            {link(("./assets/Mahmood_Sufyan_CV_EN.pdf", "./assets/Mahmood_Sufyan_CV_AR.pdf")[locale], ("Download CV", "تحميل السيرة")[locale], "button")}
           </div>
         </div>
         {explorer(locale)}
@@ -98,7 +101,8 @@ def home(locale):
       </div>
       <section class="section">
         <h2>{("Selected work", "مشاريع مختارة")[locale]}</h2>
-        {project_rows(locale)}
+        {project_rows(locale, ("golden-cloud", "national-microfinance", "hayat"))}
+        {link(path("work", locale), ("All projects", "كل المشاريع")[locale], "text-link")}
       </section>'''
 
 
@@ -114,6 +118,11 @@ def work(locale):
       {project_rows(locale)}
       <section class="section">
         <h2>{("Code example", "مثال برمجي")[locale]}</h2>
+        <article class="panel">
+          <h3>{("Payment reconciliation in PL/SQL", "مطابقة المدفوعات بالسندات في PL/SQL")[locale]}</h3>
+          <p>{("Run an Oracle package against synthetic payments and vouchers to identify missing, duplicate and mismatched records.", "عينة قابلة للتشغيل ببيانات اصطناعية لاكتشاف السندات المفقودة والمكررة وفروق المبالغ.")[locale]}</p>
+          {link(GITHUB + "/oracle-payment-reconciliation", ("Explore the SQL and tests", "اطّلع على الكود والاختبارات")[locale], "text-link")}
+        </article>
         <article class="panel">
           <h3>{example}</h3>
           <p>{("JavaScript example for controlling which columns appear in an Oracle APEX Interactive Grid.", "مثال JavaScript للتحكم في الأعمدة المعروضة في Interactive Grid داخل Oracle APEX.")[locale]}</p>
@@ -136,6 +145,7 @@ def case_page(slug, locale):
         <figure class="case-media">
           <video controls playsinline preload="none" width="1920" height="1080" poster="./assets/golden-cloud.webp" aria-label="{("Golden Cloud platform walkthrough", "جولة في منصة Golden Cloud")[locale]}">
             <source src="./assets/golden-cloud.mp4" type="video/mp4">
+            <track kind="captions" srclang="en" label="English walkthrough" src="./assets/golden-cloud-en.vtt"{"" if locale else " default"}>
           </video>
           <figcaption>{("60-second walkthrough in Arabic covering customers, workers, accounting, offices, HR, and request tracking.", "جولة عربية مدتها دقيقة في أقسام العملاء والعمالة والحسابات والمكاتب والموارد البشرية ومتابعة الطلبات.")[locale]}</figcaption>
         </figure>'''
@@ -154,11 +164,12 @@ def case_page(slug, locale):
         actions = link(path("contact", locale), ("Discuss my work", "تواصل لمناقشة خبرتي")[locale], "button primary")
     else:
         period = ("Public Python / FastAPI demo", "نموذج برمجي عام بـPython وFastAPI")[locale]
-        figure = ""
+        label = ("Dashboard preview with synthetic data", "معاينة لوحة التحكم ببيانات اصطناعية")[locale]
+        figure = f'<figure class="case-media"><img loading="lazy" src="./assets/{slug}-dashboard.webp" alt="{label}"><figcaption>{label}</figcaption></figure>'
         repo = GITHUB + "/" + case["repo"]
         actions = (
             link(repo, ("Source code", "الكود المصدري")[locale], "button primary")
-            + link(repo + "/blob/main/docs/CASE_STUDY.md", ("Oracle case study", "دراسة حالة Oracle")[locale], "button")
+            + link(path("national-microfinance", locale), ("Oracle work at National Microfinance", "تطبيقات Oracle لدى الوطنية للتمويل الأصغر")[locale], "button")
         )
     return title, summary, f'''
       <div class="back">{link(path("work", locale), ("All projects", "كل المشاريع")[locale], "text-link")}</div>
@@ -236,7 +247,9 @@ def render(page, locale, title, description, body):
   <meta property="og:title" content="{escape(page_title, quote=True)}">
   <meta property="og:description" content="{escape(description, quote=True)}">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="{BASE}assets/golden-cloud.webp">
+  <meta property="og:image" content="{BASE}assets/share-{page if page in CASES else 'profile'}.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <link rel="canonical" href="{BASE + path(page, locale)[2:]}">
   <link rel="alternate" hreflang="en" href="{BASE + path(page, 0)[2:]}">
   <link rel="alternate" hreflang="ar" href="{BASE + path(page, 1)[2:]}">

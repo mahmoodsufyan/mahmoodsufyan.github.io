@@ -1,0 +1,26 @@
+name: Verify published portfolio
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  live-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify public pages, CV downloads and legacy URLs
+        shell: bash
+        run: |
+          set -euo pipefail
+          site=https://mahmoodsufyan.github.io
+          for file in *.html; do
+            curl -fsSL --retry 2 "$site/$file" -o /tmp/page
+            cmp "$file" /tmp/page
+          done
+          for file in assets/Mahmood_Sufyan_CV_{AR,EN}.pdf; do
+            for base in "$site" "$site/oracle-apex-portfolio"; do
+              curl -fsSL --retry 2 "$base/$file" -o /tmp/download.pdf
+              cmp "$file" /tmp/download.pdf
+            done
+          done
+          test "$(curl -sS -o /dev/null -w '%{http_code}' "$site/my-portfoli/my%20resume.pdf")" = 404

@@ -5,14 +5,14 @@ CASES = {
         "tags": ("Oracle APEX", "PL/SQL", "Oracle Database", "ORDS", "APEX Office Print"),
         "copy": (
             ("Enterprise project", "Golden Cloud",
-             "A bilingual, multi-tenant recruitment SaaS platform covering clients, workers, partner agencies, HR, accounting, and subscriptions.",
+             "I designed the Oracle schema and built the core PL/SQL packages, APEX modules and reports for a bilingual recruitment SaaS platform.",
              (
                  ("Operational scope", "The platform brought customer records, contracts, worker availability, and recruitment requests into one workflow. Its modules also covered worker rental, service transfers, partner agencies, HR, and accounting."),
                  ("My contribution", "I analyzed requirements with the team, designed the Oracle database schema, and developed the core PL/SQL packages, APEX modules, and reports."),
                  ("Reporting and integration", "I worked on operational reports, document generation with APEX Office Print, and REST APIs with ORDS. The demo shows filtering by country, status, and date."),
              )),
             ("مشروع مؤسسي", "Golden Cloud",
-             "منصة SaaS ثنائية اللغة ومتعددة المستأجرين لمكاتب وشركات الاستقدام، تشمل العملاء والعمالة والمكاتب الشريكة والموارد البشرية والحسابات والاشتراكات.",
+             "صمّمت قاعدة بيانات منصة استقدام ثنائية اللغة وطوّرت حزم PL/SQL الأساسية ووحدات APEX والتقارير ضمن فريق الشبكة الذهبية.",
              (
                  ("نطاق المنصة", "جمعت المنصة سجلات العملاء والعقود وتوفّر العمالة وطلبات الاستقدام في مسار عمل واحد. وشملت وحداتها تأجير العمالة ونقل الخدمات والمكاتب الشريكة والموارد البشرية والحسابات."),
                  ("دوري في المشروع", "حلّلت المتطلبات مع الفريق، وصمّمت قاعدة بيانات Oracle، وطوّرت حزم PL/SQL الأساسية ووحدات Oracle APEX والتقارير."),
@@ -69,9 +69,9 @@ ROLES = (
         ("Abu Nabil Alqaramani for Trading &amp; Investment Co. · Sanaa",
          "Oracle APEX &amp; PL/SQL Developer", "Jan 2018 – Mar 2020",
          "Developed Hayat for money transfers and financial account opening and management. Built the APIs connecting the mobile app to Hayat."),
-        ("ADWAR Youth Development", "Database Management Assistant", "Jan 2017 – Dec 2017",
+        ("ADWAR Youth Development", "Database Management Assistant", "2017",
          "Supported database management and reporting."),
-        ("ADWAR Youth Development", "Data Entry Officer", "Jan 2016 – Dec 2016",
+        ("ADWAR Youth Development", "Data Entry Officer", "2016",
          "Maintained program records and supported data quality."),
     ),
     (
@@ -84,9 +84,9 @@ ROLES = (
         ("شركة أبو نبيل القرماني للتجارة والاستثمار · صنعاء",
          "مطوّر Oracle APEX وPL/SQL", "يناير 2018 – مارس 2020",
          "طوّرت نظام حياة للحوالات وفتح الحسابات المالية وإدارتها، وبنيت واجهات API لربط تطبيق الجوال بالنظام."),
-        ("أدوار لتنمية الشباب", "مساعد إدارة قواعد البيانات", "يناير 2017 – ديسمبر 2017",
+        ("أدوار لتنمية الشباب", "مساعد إدارة قواعد البيانات", "2017",
          "ساندت إدارة قواعد البيانات وإعداد التقارير."),
-        ("أدوار لتنمية الشباب", "مسؤول إدخال البيانات", "يناير 2016 – ديسمبر 2016",
+        ("أدوار لتنمية الشباب", "مسؤول إدخال البيانات", "2016",
          "حدّثت سجلات البرامج وساعدت في ضبط جودة البيانات."),
     ),
 )
@@ -94,19 +94,37 @@ ROLES = (
 
 # Public descriptions only; private source repositories are not linked or exported.
 _NEW_CASES = {
+    "hayat": {
+        "category": "enterprise",
+        "period": ("Oracle APEX & PL/SQL Developer · Jan 2018 – Mar 2020", "مطوّر Oracle APEX وPL/SQL · يناير 2018 – مارس 2020"),
+        "tags": ("Oracle APEX", "PL/SQL", "Mobile APIs"),
+        "flow": (("Mobile app", "Hayat APIs", "Financial accounts and transfers"), ("تطبيق الجوال", "واجهات حياة البرمجية", "الحسابات المالية والحوالات")),
+        "copy": (
+            ("Abu Nabil Alqaramani", "Hayat · Money transfers and financial accounts",
+             "At Abu Nabil Alqaramani in Sanaa, I developed Hayat for opening and managing financial accounts and handling money transfers.", (
+                ("Accounts and transfers", "I developed the account-opening and management workflows alongside money transfer operations in Hayat."),
+                ("Mobile integration", "I built the APIs that connect the mobile application to Hayat's backend."),
+            )),
+            ("شركة أبو نبيل القرماني للتجارة والاستثمار", "حياة للحوالات والحسابات المالية",
+             "طوّرت لدى القرماني في صنعاء نظام حياة لفتح الحسابات المالية وإدارتها وتنفيذ الحوالات.", (
+                ("الحسابات والحوالات", "طوّرت مسارات فتح الحسابات المالية وإدارتها وعمليات الحوالات داخل النظام."),
+                ("تكامل تطبيق الجوال", "بنيت الواجهات البرمجية التي تربط تطبيق الجوال بنظام حياة."),
+            )),
+        ),
+    },
     "national-microfinance": {
         "category": "enterprise",
         "tags": ("Oracle APEX", "PL/SQL", "ORDS", "JasperReports"),
         "period": ("Senior Oracle APEX & PL/SQL Developer · Apr 2020 – Aug 2022", "مطوّر أول لتطبيقات Oracle APEX وPL/SQL · أبريل 2020 – أغسطس 2022"),
         "flow": (("Financing request", "Feasibility assessment", "Approval", "Repayment tracking"), ("طلب التمويل", "دراسة الجدوى", "الموافقة", "متابعة السداد")),
         "copy": (
-            ("National Microfinance Foundation", "Financing, payments and accounting",
+            ("National Microfinance Foundation", "Microfinance systems",
              "In Sanaa, I developed Oracle applications for assessing financing requests, reconciling Nano payments, and posting and closing accounting entries.", (
                  ("Financing Management System", "I developed screens for financial and agricultural feasibility assessments and financing approvals. PL/SQL calculations supported installment schedules and repayment tracking, with financial reports in JasperReports."),
                  ("Nano payments", "I developed ORDS APIs for bill payments, mobile top-ups, and financing services. The reconciliation workflow matches a payment to its accounting entry and flags transactions missing a voucher for review."),
                  ("Journal posting and closing", "I developed the APEX application for entering, reviewing, and posting journals, recording receipt and payment vouchers, and closing profit and loss accounts. It also includes the chart of accounts and cost centers."),
              )),
-            ("المؤسسة الوطنية للتمويل الأصغر", "التمويلات والمدفوعات والمحاسبة",
+            ("المؤسسة الوطنية للتمويل الأصغر", "أنظمة التمويل الأصغر",
              "في صنعاء، طوّرت تطبيقات Oracle لدراسة طلبات التمويل، ومطابقة مدفوعات Nano، وترحيل القيود المحاسبية وإقفالها.", (
                  ("نظام التمويلات", "طوّرت شاشات دراسة الجدوى المالية والزراعية والموافقة على التمويل. ونفّذت قواعد احتساب الأقساط في PL/SQL ومتابعة السداد، وأعددت التقارير المالية باستخدام JasperReports."),
                  ("مدفوعات Nano", "طوّرت واجهات ORDS لسداد الفواتير وشحن الرصيد وخدمات التمويل. وفي مسار المطابقة، يربط النظام عملية الدفع بالقيد المحاسبي ويحدّد المعاملات التي تفتقد سندًا لمراجعتها."),
@@ -120,11 +138,11 @@ _NEW_CASES = {
         "period": ("Technical lab · Oracle developer tooling", "مختبر تقني · أدوات تطوير Oracle"),
         "flow": (("Export", "Edit APEXlang", "Validate", "Import"), ("تصدير التطبيق", "تحرير APEXlang", "التحقق", "الاستيراد")),
         "copy": (
-            ("Technical lab", "APEX AI Lab", "I use this lab to explore AI-assisted development of Oracle APEX applications.", (
+            ("Technical lab", "APEX AI Lab", "I explore AI-assisted APEXlang changes in a small item-management application. One review example is the amount field: the form accepts values above zero and up to 5,000. The validation runner checks the application files before import.", (
                 ("What I built", "The lab includes a report, a form, and a search page in APEXlang. SQLcl scripts export and import the application, with a validation step before import."),
                 ("Repeatability", "Shell tests cover environment loading, application selection, and the export, validation, and import runners."),
             )),
-            ("مختبر تقني", "APEX AI Lab", "أستكشف في هذا المختبر تطوير تطبيقات Oracle APEX بمساعدة أدوات الذكاء الاصطناعي.", (
+            ("مختبر تقني", "APEX AI Lab", "أستكشف تحرير ملفات APEXlang بمساعدة الذكاء الاصطناعي في تطبيق لإدارة أصناف تجريبية. ومن أمثلة المراجعة حقل المبلغ في نموذج الصنف، الذي يقبل قيمة أكبر من صفر وحتى ٥٠٠٠. وتفحص أداة التحقق ملفات التطبيق قبل الاستيراد.", (
                 ("التطبيق التجريبي", "يضم التطبيق تقريرًا ونموذج إدخال وصفحة بحث مكتوبة بصيغة APEXlang. تستخدم أدوات التصدير والاستيراد SQLcl، وتتحقق خطوة مستقلة من ملفات التطبيق قبل استيرادها."),
                 ("اختبار أدوات التطوير", "تغطي اختبارات Shell تحميل إعدادات البيئة واختيار التطبيق وتشغيل أدوات التصدير والتحقق والاستيراد."),
             )),
@@ -167,6 +185,7 @@ _NEW_CASES = {
     "shabic": {
         "category": "enterprise",
         "tags": ("Laravel", "PHP", "Order management", "Payment tracking"),
+        "flow": (("Browse catalog", "Reserve until expiry", "Track payment attempts"), ("تصفّح الكتالوج", "حجز محدد الصلاحية", "متابعة محاولات الدفع")),
         "copy": (
             ("Company project", "Shabic", "A company application for catalog browsing, order reservations, and payment tracking.", (
                 ("My contribution", "I developed Shabic end to end for a company, using AI-assisted development tools throughout the work."),
@@ -182,5 +201,5 @@ _NEW_CASES = {
     },
 }
 CASES.update(_NEW_CASES)
-CASE_ORDER = ("golden-cloud", "national-microfinance", "shabic", "apex-ai-lab", "ordermind", "z-studio", "financial-ledger", "loan-management")
+CASE_ORDER = ("golden-cloud", "national-microfinance", "hayat", "shabic", "apex-ai-lab", "financial-ledger", "loan-management", "ordermind", "z-studio")
 CASES = {slug: CASES[slug] for slug in CASE_ORDER}
