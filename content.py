@@ -122,12 +122,14 @@ _NEW_CASES = {
              "In Sanaa, I developed Oracle applications for assessing financing requests, reconciling Nano payments, and posting and closing accounting entries.", (
                  ("Financing Management System", "I developed screens for financial and agricultural feasibility assessments and financing approvals. PL/SQL calculations broke each repayment into principal, profit, and fees and tracked the remaining balance, with financial reports in JasperReports."),
                  ("Nano payments", "I developed ORDS APIs for bill payments, mobile top-ups, and financing services. The reconciliation workflow matches a payment to its accounting entry and flags transactions missing a voucher for review."),
+                 ("Reconciliation example", "If an illustrative Nano payment of 1,000 has no matching voucher, the missing match becomes an item for review. This shows how the payment record and the accounting entry are checked together."),
                  ("Journal posting and closing", "I developed the APEX application for entering, reviewing, and posting journals, recording receipt and payment vouchers, and closing profit and loss accounts and handling currency closing entries. It also includes the chart of accounts and cost centers."),
              )),
             ("المؤسسة الوطنية للتمويل الأصغر", "أنظمة التمويل الأصغر",
              "في صنعاء، طوّرت تطبيقات Oracle لدراسة طلبات التمويل، ومطابقة مدفوعات Nano، وترحيل القيود المحاسبية وإقفالها.", (
                  ("نظام التمويلات", "طوّرت شاشات دراسة الجدوى المالية والزراعية والموافقة على التمويل. واستخدمت PL/SQL لتوزيع الدفعة على أصل التمويل والأرباح والرسوم ومتابعة الرصيد المتبقي، وأعددت التقارير المالية باستخدام JasperReports."),
                  ("مدفوعات Nano", "طوّرت واجهات ORDS لسداد الفواتير وشحن الرصيد وخدمات التمويل. وفي مسار المطابقة، يربط النظام عملية الدفع بالقيد المحاسبي ويحدّد المعاملات التي تفتقد سندًا لمراجعتها."),
+                 ("مثال على المطابقة", "إذا وردت دفعة Nano افتراضية بمبلغ ١٠٠٠ ولم يُعثر على سند يقابلها، تظهر الدفعة للمراجعة. يوضّح المثال كيف يرتبط سجل الدفع بالقيد المحاسبي عند المطابقة."),
                  ("تطبيق القيود والترحيلات والإقفالات", "طوّرت تطبيق APEX لإدخال القيود ومراجعتها وترحيلها، وإصدار سندات القبض والصرف، وتنفيذ إقفالات الأرباح والخسائر والعملات. ويشمل التطبيق أيضًا الدليل المحاسبي ومراكز التكلفة."),
              )),
         ),
@@ -138,12 +140,14 @@ _NEW_CASES = {
         "period": ("Technical lab · Oracle developer tooling", "مختبر تقني · أدوات تطوير Oracle"),
         "flow": (("Export", "Edit APEXlang", "Validate", "Import"), ("تصدير التطبيق", "تحرير APEXlang", "التحقق", "الاستيراد")),
         "copy": (
-            ("Technical lab", "APEX AI Lab", "I explore AI-assisted APEXlang changes in a small item-management application. One review example is the amount field: the form accepts values above zero and up to 5,000. The validation runner checks the application files before import.", (
+            ("Technical lab", "APEX AI Lab", "I use an item-management app to explore how to export an Oracle APEX application, make an AI-assisted change in APEXlang, review the change, and validate it before import.", (
                 ("What I built", "The lab includes a report, a form, and a search page in APEXlang. SQLcl scripts export and import the application, with a validation step before import."),
+                ("Example change", "The item form accepts an amount above zero and up to 5,000. Checking zero, 5,000, and a value above 5,000 makes the intended boundary explicit during review."),
                 ("Repeatability", "Shell tests cover environment loading, application selection, and the export, validation, and import runners."),
             )),
-            ("مختبر تقني", "APEX AI Lab", "أستكشف تحرير ملفات APEXlang بمساعدة الذكاء الاصطناعي في تطبيق لإدارة أصناف تجريبية. ومن أمثلة المراجعة حقل المبلغ في نموذج الصنف، الذي يقبل قيمة أكبر من صفر وحتى ٥٠٠٠. وتفحص أداة التحقق ملفات التطبيق قبل الاستيراد.", (
+            ("مختبر تقني", "APEX AI Lab", "أستخدم تطبيقًا تجريبيًا لإدارة الأصناف لاختبار دورة تطوير Oracle APEX، بدءًا من التصدير وتعديل ملفات APEXlang بمساعدة الذكاء الاصطناعي، ثم مراجعة التغيير والتحقق منه قبل الاستيراد.", (
                 ("التطبيق التجريبي", "يضم التطبيق تقريرًا ونموذج إدخال وصفحة بحث مكتوبة بصيغة APEXlang. تستخدم أدوات التصدير والاستيراد SQLcl، وتتحقق خطوة مستقلة من ملفات التطبيق قبل استيرادها."),
+                ("مثال على تغيير", "يقبل نموذج الصنف مبلغًا أكبر من صفر وحتى ٥٠٠٠. يمكن مراجعة القاعدة بمقارنة سلوك النموذج عند الصفر، وعند ٥٠٠٠، وعند قيمة تتجاوز الحد."),
                 ("اختبار أدوات التطوير", "تغطي اختبارات Shell تحميل إعدادات البيئة واختيار التطبيق وتشغيل أدوات التصدير والتحقق والاستيراد."),
             )),
         ),
@@ -185,17 +189,19 @@ _NEW_CASES = {
     "shabic": {
         "category": "enterprise",
         "tags": ("Laravel", "PHP", "Order management", "Payment tracking"),
-        "flow": (("Browse catalog", "Reserve until expiry", "Track payment attempts"), ("تصفّح الكتالوج", "حجز محدد الصلاحية", "متابعة محاولات الدفع")),
+        "flow": (("Browse catalog", "Reserve inventory", "Track payment attempts", "Update seller balance"), ("تصفّح الكتالوج", "حجز من المخزون", "متابعة محاولات الدفع", "تحديث رصيد البائع")),
         "copy": (
-            ("Company project", "Shabic", "A company application for catalog browsing, order reservations, and payment tracking.", (
+            ("Company project", "Shabic", "A company application that connects time-limited inventory reservations and payment tracking with commissions and seller balances.", (
                 ("My contribution", "I developed Shabic end to end for a company, using AI-assisted development tools throughout the work."),
-                ("Order reservations", "I built the order and reservation workflows, including time-limited reservations and order status tracking."),
+                ("Order reservations", "When two customers request the same card, the reservation service locks the inventory record while it assigns the card. Expired reservations release the card back to inventory."),
                 ("Payment tracking", "The backend records individual payment attempts and tracks their status for each order."),
+                ("Seller accounting", "The ledger records sale credits and distinguishes the seller’s balance from the amount available to withdraw. A pending withdrawal sets aside that amount until it is settled or refunded."),
             )),
-            ("مشروع شركة", "Shabic", "تطبيق لشركة يجمع تصفّح الكتالوج وحجز الطلبات ومتابعة محاولات الدفع.", (
+            ("مشروع شركة", "Shabic", "تطبيق لشركة يربط حجز المخزون لمدة محددة ومتابعة الدفع بحساب العمولات وأرصدة البائعين.", (
                 ("دوري في المشروع", "تولّيت تطوير Shabic كاملًا لصالح شركة، مستخدمًا أدوات الذكاء الاصطناعي لمساعدتي في أعمال التطوير."),
-                ("حجز الطلبات", "طوّرت مسار الطلب والحجز، بما فيه الحجوزات محددة الصلاحية وتتبع حالة الطلب."),
+                ("حجز الطلبات", "عندما يطلب عميلان البطاقة نفسها، تقفل خدمة الحجز سجل المخزون أثناء تخصيصها. وعند انتهاء الحجز، تعود البطاقة إلى المخزون."),
                 ("متابعة الدفع", "يسجّل النظام محاولات الدفع كلًا على حدة ويتابع حالة كل محاولة على الطلب."),
+                ("حسابات البائع", "يسجّل دفتر الأستاذ مستحقات البيع ويميّز بين رصيد البائع والمبلغ المتاح للسحب. عند طلب السحب يُحجز المبلغ حتى تُسوّى العملية أو يُعاد إلى الرصيد المتاح."),
             )),
         ),
     },
