@@ -120,15 +120,15 @@ _NEW_CASES = {
         "copy": (
             ("National Microfinance Foundation", "Microfinance systems",
              "In Sanaa, I developed Oracle applications for assessing financing requests, reconciling Nano payments, and posting and closing accounting entries.", (
-                 ("Financing Management System", "I developed screens for financial and agricultural feasibility assessments and financing approvals. PL/SQL calculations supported installment schedules and repayment tracking, with financial reports in JasperReports."),
+                 ("Financing Management System", "I developed screens for financial and agricultural feasibility assessments and financing approvals. PL/SQL calculations broke each repayment into principal, profit, and fees and tracked the remaining balance, with financial reports in JasperReports."),
                  ("Nano payments", "I developed ORDS APIs for bill payments, mobile top-ups, and financing services. The reconciliation workflow matches a payment to its accounting entry and flags transactions missing a voucher for review."),
-                 ("Journal posting and closing", "I developed the APEX application for entering, reviewing, and posting journals, recording receipt and payment vouchers, and closing profit and loss accounts. It also includes the chart of accounts and cost centers."),
+                 ("Journal posting and closing", "I developed the APEX application for entering, reviewing, and posting journals, recording receipt and payment vouchers, and closing profit and loss accounts and handling currency closing entries. It also includes the chart of accounts and cost centers."),
              )),
             ("المؤسسة الوطنية للتمويل الأصغر", "أنظمة التمويل الأصغر",
              "في صنعاء، طوّرت تطبيقات Oracle لدراسة طلبات التمويل، ومطابقة مدفوعات Nano، وترحيل القيود المحاسبية وإقفالها.", (
-                 ("نظام التمويلات", "طوّرت شاشات دراسة الجدوى المالية والزراعية والموافقة على التمويل. ونفّذت قواعد احتساب الأقساط في PL/SQL ومتابعة السداد، وأعددت التقارير المالية باستخدام JasperReports."),
+                 ("نظام التمويلات", "طوّرت شاشات دراسة الجدوى المالية والزراعية والموافقة على التمويل. واستخدمت PL/SQL لتوزيع الدفعة على أصل التمويل والأرباح والرسوم ومتابعة الرصيد المتبقي، وأعددت التقارير المالية باستخدام JasperReports."),
                  ("مدفوعات Nano", "طوّرت واجهات ORDS لسداد الفواتير وشحن الرصيد وخدمات التمويل. وفي مسار المطابقة، يربط النظام عملية الدفع بالقيد المحاسبي ويحدّد المعاملات التي تفتقد سندًا لمراجعتها."),
-                 ("تطبيق القيود والترحيلات والإقفالات", "طوّرت تطبيق APEX لإدخال القيود ومراجعتها وترحيلها، وإصدار سندات القبض والصرف، وإقفال الأرباح والخسائر. ويشمل التطبيق أيضًا الدليل المحاسبي ومراكز التكلفة."),
+                 ("تطبيق القيود والترحيلات والإقفالات", "طوّرت تطبيق APEX لإدخال القيود ومراجعتها وترحيلها، وإصدار سندات القبض والصرف، وتنفيذ إقفالات الأرباح والخسائر والعملات. ويشمل التطبيق أيضًا الدليل المحاسبي ومراكز التكلفة."),
              )),
         ),
     },
